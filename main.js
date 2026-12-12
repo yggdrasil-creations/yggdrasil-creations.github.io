@@ -26,37 +26,44 @@ window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
 // Gallery shares the same screenshot selection in the page and the full-size view.
-const thumbs = [...document.querySelectorAll('.thumbs button')];
 const viewer = select('dialog');
-let position = 0;
-function showScreen(index) {
-  position = (index + thumbs.length) % thumbs.length;
-  const current = thumbs[position].querySelector('img');
-  for (const image of [select('.cover img'), select('dialog img')]) {
-    image.src = current.src;
-    image.alt = current.alt;
+let activeGallery;
+document.querySelectorAll('.game').forEach(game => {
+  const thumbs = Array.from(game.querySelectorAll('.thumbs button'));
+  const cover = game.querySelector('.cover');
+  if (!cover || !thumbs.length) return;
+  let position = 0;
+  function show(index) {
+    position = (index + thumbs.length) % thumbs.length;
+    const current = thumbs[position].querySelector('img');
+    for (const image of [cover.querySelector('img'), viewer.querySelector('img')]) {
+      image.src = current.src;
+      image.alt = current.alt;
+    }
+    thumbs.forEach((item,i) => item.setAttribute('aria-pressed', i === position));
+    select('.controls span').textContent = (position+1) + ' / ' + thumbs.length;
   }
-  thumbs.forEach((item,i) => item.setAttribute('aria-pressed', i === position));
-  select('.controls span').textContent = (position+1) + ' / ' + thumbs.length;
-}
-thumbs.forEach((item,i) => item.onclick = () => showScreen(i));
-select('.cover').onclick = () => {
-  showScreen(position);
-  viewer.showModal();
-};
+  thumbs.forEach((item,i) => item.onclick = () => show(i));
+  cover.onclick = () => {
+    activeGallery = step => show(position + step);
+    viewer.setAttribute('aria-label', game.querySelector('h3').textContent + ' gallery');
+    show(position);
+    viewer.showModal();
+  };
+});
 select('.close').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
-select('#next').onclick = () => showScreen(position+1);
-select('#prev').onclick = () => showScreen(position-1);
+select('#next').onclick = () => activeGallery(1);
+select('#prev').onclick = () => activeGallery(-1);
 viewer.onkeydown = event => {
-  if (event.key === 'ArrowRight') showScreen(position+1);
-  if (event.key === 'ArrowLeft') showScreen(position-1);
+  if (event.key === 'ArrowRight') activeGallery(1);
+  if (event.key === 'ArrowLeft') activeGallery(-1);
 };
 let touch;
 viewer.ontouchstart = event => {touch = event.touches[0].clientX;};
 viewer.ontouchend = event => {
-  let dx = event.changedTouches[0].clientX - touch;
-  if (Math.abs(dx) > 55) showScreen(position - Math.sign(dx));
+  const dx = event.changedTouches[0].clientX - touch;
+  if (Math.abs(dx) > 55) activeGallery(-Math.sign(dx));
 };
 
 let noticeTimer;
@@ -137,3 +144,36 @@ if (Context) {
   window.addEventListener('pagehide',stopMusic);
   document.querySelectorAll('a[target="_blank"]').forEach(link => link.addEventListener('click',stopMusic));
 }
+
+// A cached page can outlive a Pages deployment in an in-app browser.
+// Check the small release marker on entry or return, never while reading.
+// Each build has a separate URL and a single retry, even if the CDN is updating.
+(() => {
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  const current = select('meta[name="studio-version"]')?.content || '0';
+  let checked = 0;
+  async function checkRelease() {
+    if (Date.now() - checked < 60000 || document.hidden) return;
+    checked = Date.now();
+    try {
+      const result = await fetch('release.txt?t=' + Math.floor(checked/60000), {cache:'no-store'});
+      if (!result.ok) return;
+      const latest = (await result.text()).trim();
+      if (!/^\d{8}-\d{1,4}$/.test(latest) || latest.localeCompare(current,'en',{numeric:true}) <= 0) return;
+      const url = new URL(location.href);
+      if (url.searchParams.get('v') === latest) return;
+      url.searchParams.set('v', latest);
+      if (window.scrollY < 40 && !viewer.open && !document.hidden) {
+        location.replace(url);
+      } else {
+        const refresh = document.createElement('a');
+        refresh.textContent = 'View updated games';
+        refresh.className = 'refresh button primary';
+        refresh.href = url;
+        if (!select('.refresh')) document.body.append(refresh);
+      }
+    } catch { /* Slow or offline connections keep the current page. */ }
+  }
+  window.addEventListener('pageshow',checkRelease);
+  document.addEventListener('visibilitychange',checkRelease);
+})();
