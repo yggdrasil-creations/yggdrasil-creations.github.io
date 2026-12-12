@@ -1,448 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="wql9NH_4IYrkm-nBjyfBkhFayKkTbynTyGMUeFzh9lk" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yggdrasil Creations | Portfolio</title>
-    <style>
-        :root {
-            --bg-deep: #0a0b0e;
-            --bg-surface: #12141c;
-            --bg-card: #1a1d28;
-            --accent: #00f2fe; /* Electric cyan */
-            --accent-glow: rgba(0, 242, 254, 0.2);
-            --text-primary: #ffffff;
-            --text-secondary: #94a3b8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding-bottom: 60px;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* --- HEADER & NAV --- */
-        header {
-            padding: 30px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--text-primary);
-            text-transform: uppercase;
-        }
-
-        .logo span {
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        /* --- ABOUT & SKILLS SECTION --- */
-        .profile-section {
-            padding: 60px 0;
-            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-deep) 100%);
-            border-radius: 12px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            padding: 40px;
-        }
-
-        .profile-section h1 {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-        }
-
-        .profile-section p {
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-        }
-
-        .skills-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .skill-tag {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag.engine {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(0, 242, 254, 0.03);
-        }
-
-        .profile-section:hover .skill-tag.engine {
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-
-        /* --- GAMES GRID --- */
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-title::after {
-            content: '';
-            flex-grow: 1;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background-color: var(--bg-surface);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            cursor: pointer;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 242, 254, 0.1);
-        }
-
-        .card-img-container {
-            position: relative;
-            padding-top: 56.25%; /* 16:9 ratio */
-            background: #1f2430;
-        }
-
-        .card-img-placeholder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--accent);
-            background: linear-gradient(45deg, #161923, #252a3a);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 1.1rem;
-        }
-
-        .card-body {
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .card-text {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .card-more {
-            color: var(--accent);
-            font-size: 0.9rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* --- INTERACTIVE MODAL PANEL --- */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(6, 7, 10, 0.85);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-            padding: 20px;
-        }
-
-        .modal.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background-color: var(--bg-surface);
-            max-width: 800px;
-            width: 100%;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            overflow: hidden;
-            position: relative;
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        .modal.active .modal-content {
-            transform: scale(1);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 2rem;
-            color: var(--text-secondary);
-            cursor: pointer;
-            z-index: 10;
-            transition: color 0.2s;
-        }
-
-        .close-btn:hover {
-            color: var(--text-primary);
-        }
-
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            background: #000;
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .modal-body {
-            padding: 35px;
-        }
-
-        .modal-title {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-        }
-
-        .modal-desc {
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
-
-        .btn-play {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--bg-deep);
-            padding: 14px 35px;
-            border-radius: 6px;
-            font-weight: 700;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 14px var(--accent-glow);
-            transition: all 0.2s ease;
-        }
-
-        .btn-play:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
-            filter: brightness(1.1);
-        }
-
-        /* --- ADS TEXT SYSTEM NAVIGATION --- */
-        .ads-footer-link {
-            display: inline-block;
-            margin-top: 60px;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .ads-footer-link:hover { color: var(--accent); }
-
-        @media (max-width: 768px) {
-            .profile-section { padding: 25px; }
-            .modal-body { padding: 25px; }
-            .modal-title { font-size: 1.5rem; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060d1b">
+<meta name="google-site-verification" content="wql9NH_4IYrkm-nBjyfBkhFayKkTbynTyGMUeFzh9lk">
+<title>Yggdrasil Creations | Chintada Sri Harsha</title>
+<meta name="description" content="Explore VoidRunner Adventures, a pixel art arcade game for Android by Chintada Sri Harsha, independent game developer, graphic designer and 3D artist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235bffdc' d='M7 1h6v2h4v3h2v5h-5V9h-2v6h3v2h2v2H3v-2h2v-2h3V9H6v2H1V6h2V3h4Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- NAVBAR AREA -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">Yggdrasil <span>Creations</span></div>
-        </div>
-    </header>
-
-    <main class="container">
-        
-        <!-- BIOGRAPHY & TECH STACK PROFILER -->
-        <section class="profile-section">
-            <h1>Independent Game Studio</h1>
-            <p>We build immersive digital worlds with a specialized focus on robust core logic design, sleek visual frameworks, and engaging structural environments using the Unity Engine.</p>
-            
-            <div class="skills-group">
-                <div class="skill-tag engine">Unity Engine</div>
-                <div class="skill-tag">Game Development</div>
-                <div class="skill-tag">3D Designing</div>
-                <div class="skill-tag">Graphic Designer</div>
-            </div>
-        </section>
-
-        <!-- DYNAMIC GAMES REPOSITORY WRAPPER -->
-        <section>
-            <h2 class="section-title">Our Projects</h2>
-            <div class="grid" id="games-grid">
-                <!-- JavaScript automatically drops your game cards into this zone -->
-            </div>
-        </section>
-        
-    </main>
-
-    <!-- INTERACTIVE DATA OVERLAY MODAL -->
-    <div class="modal" id="game-modal" onclick="closeGameModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="close-btn" onclick="closeGameModal()">&times;</span>
-            <div class="video-container">
-                <iframe id="modal-video" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-            </div>
-            <div class="modal-body">
-                <h3 class="modal-title" id="modal-title">Game Title</h3>
-                <p class="modal-desc" id="modal-desc">Detailed descriptions regarding development challenges and systems deployment will populate here dynamically.</p>
-                <a href="#" id="modal-link" target="_blank" class="btn-play">Get It On Google Play</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- DATA CONTROLLER LAYER -->
-    <script>
-        // ==========================================
-        // HOW TO ADD MORE GAMES IN THE FUTURE:
-        // Just copy an entire block from { to } below, 
-        // paste it right underneath, and update the text!
-        // ==========================================
-        const gamesDatabase = [
-            {
-                title: "VoidRunner Adventures",
-                tagline: "Survive the lonely void in this intense 32-bit pixel art runner.",
-                description: "In an alternate universe, a silent threat has finally emerged from the stars. As the last line of defense for your homeland, you must pilot your way through a desperate war against extraterrestrial lifeforms intent on total conquest.",
-                youtubeId: "dQw4w9WgXcQ", // Drop your YouTube Video ID string here
-                storeUrl: "https://play.google.com/store" // Paste your Google Play store asset link here
-            }
-        ];
-
-        // Renders all project cards instantly into the layout container
-        function initializePortfolio() {
-            const grid = document.getElementById('games-grid');
-            grid.innerHTML = ''; 
-
-            gamesDatabase.forEach((game, index) => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.setAttribute('onclick', `openGameModal(${index})`);
-                
-                card.innerHTML = `
-                    <div class="card-img-container">
-                        <div class="card-img-placeholder">${game.title}</div>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">${game.title}</h3>
-                        <p class="card-text">${game.tagline}</p>
-                        <div class="card-more">Learn More & View Trailer ➔</div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // Handles opening the dynamic overlay modal view
-        function openGameModal(index) {
-            const game = gamesDatabase[index];
-            const modal = document.getElementById('game-modal');
-            
-            document.getElementById('modal-title').innerText = game.title;
-            document.getElementById('modal-desc').innerText = game.description;
-            document.getElementById('modal-link').href = game.storeUrl;
-            
-            // Updates iframe source layout to initiate secure player streaming configurations
-            document.getElementById('modal-video').src = `https://www.youtube.com/embed/${game.youtubeId}?autoplay=1`;
-            
-            modal.classList.add('active');
-        }
-
-        // Handles terminating the stream framework and resetting elements safely
-        function closeGameModal() {
-            const modal = document.getElementById('game-modal');
-            modal.classList.remove('active');
-            // Stops the video audio background processing instantly when modal clears out
-            document.getElementById('modal-video').src = '';
-        }
-
-        // Run instantiation protocol upon rendering complete
-        window.onload = initializePortfolio;
-    </script>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="tree" viewBox="0 0 36 34">
+  <g fill="currentColor" shape-rendering="crispEdges">
+   <path d="M14 1h8v2h5v3h4v3h3v4h2v4h-3v2h-5v-3h3v-3h-4v2h-3v-4h-3V8h-6v3h-3v4H9v-2H5v3h3v3H3v-2H0v-4h2V9h3V6h4V3h5Z"/>
+   <path d="M16 10h4v8h2v-3h2v3h4v2h-4v2h-3v5h3v2h5v2h3v2h-8v-2h-4v2h-4v-2h-4v2H4v-2h3v-2h5v-2h3v-5h-3v-2H8v-2h4v-3h2v3h2Z"/>
+  </g>
+ </symbol>
+ <symbol id="spark" viewBox="0 0 26 26"><path fill="currentColor" d="M11 0h4v6h3v3h3v2h5v4h-5v2h-3v3h-3v6h-4v-6H8v-3H5v-2H0v-4h5V9h3V6h3z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.3v7.4l6-3.7z" stroke-width="1.2" fill="currentColor"/></symbol>
+ <symbol id="controller" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.4 6.4c.7 3.2-2.8 4.6-4.6 2.5L15.3 16H8.7l-2.5 2.9c-1.8 2.1-5.3.7-4.6-2.5L3 10q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1.2v.2m2.5-3v.2"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+<a href="#work" class="skip">Skip to game</a>
+<main>
+<section id="home" aria-labelledby="title">
+ <div class="landscape" aria-hidden="true"></div>
+ <div class="lights" aria-hidden="true"></div>
+ <header class="wrap">
+  <a class="brand" href="#home"><svg aria-hidden="true"><use href="#tree"/></svg>Yggdrasil Creations</a>
+  <nav id="navigation" aria-label="Main">
+   <a href="#home" aria-current="location">Home</a>
+   <a href="#work">Work</a>
+   <a href="#about">About</a>
+  </nav>
+  <a href="#contact" class="contactBtn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</a>
+  <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><span></span><span></span></button>
+ </header>
+ <div class="wrap hero">
+  <div class="intro">
+   <div class="kicker"><span class="pixels" aria-hidden="true"></span>Independent game studio</div>
+   <h1 id="title">Yggdrasil<br><span>Creations</span></h1>
+   <p>I’m Sri Harsha, a game developer and designer creating indie games, 3D worlds, and digital art.</p>
+   <div class="actions">
+    <a class="button primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#controller"/></svg>Explore work</a>
+    <a class="button" href="https://www.youtube.com/watch?v=pEk7rA5Afls" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
+   </div>
+  </div>
+ </div>
+ <div class="wrap bottom">
+  <button id="sound" aria-pressed="false" aria-label="Ambient music" hidden><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+ </div>
+</section>
+<section class="wrap block" id="work" aria-labelledby="featured">
+ <h2 id="featured"><svg aria-hidden="true"><use href="#spark"/></svg>Featured game</h2>
+ <article class="game">
+  <div class="gallery">
+   <button class="cover" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+    <img src="media/screen4.webp" width="1600" height="720" alt="A starship flies over desert ruins toward a group of alien machines.">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+   </button>
+   <div class="thumbs" role="group" aria-label="Game screenshots">
+    <button aria-label="Desert attack" aria-pressed="true"><img src="media/screen4.webp" alt="A starship flies over desert ruins toward a group of alien machines."></button>
+    <button aria-label="Close encounter" aria-pressed="false"><img src="media/screen3.webp" alt="A flying alien robot faces the player above the desert."></button>
+    <button aria-label="Upgrade shop" aria-pressed="false"><img src="media/screen2.webp" alt="The upgrade shop with cards for cannons, shields and health."></button>
+    <button aria-label="Title screen" aria-pressed="false"><img src="media/screen1.webp" alt="VoidRunner Adventures title screen with the main menu."></button>
+   </div>
+  </div>
+  <div class="description">
+   <div class="kicker">Android <b>·</b> Arcade <b>·</b> Unity</div>
+   <h3>VoidRunner Adventures</h3>
+   <p>Pilot a starship through desert ruins, deep water, and outer space. Dodge alien patrols, upgrade your ship, and bring a drone along for backup.</p>
+   <p>I designed, built, and published this pixel art shooter as a solo project in Unity.</p>
+   <div class="actions">
+    <a class="button primary" href="https://play.google.com/store/apps/details?id=com.yggdrasil.voidrunneradventures" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M3 3.2v17.6L12 12zM4.5 2l8.6 8.9 2.8-2.8L5.6 2.2Q5 1.9 4.5 2M4.5 22q.5.1 1.1-.2l10.3-5.9-2.8-2.8zm9.7-10 3.1 3.1 4-2.2q1-.9 0-1.8l-4-2.2z"/></svg>Get on Google Play
+    </a>
+    <a class="trailer" href="https://www.youtube.com/watch?v=pEk7rA5Afls" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Trailer</a>
+   </div>
+  </div>
+ </article>
+</section>
+<section class="wrap block" id="about" aria-labelledby="about-title">
+ <h2 id="about-title"><svg aria-hidden="true"><use href="#spark"/></svg>About me</h2>
+ <div class="bio">
+  <div>
+   <h3>Chintada Sri Harsha</h3>
+   <p>I’m the developer behind Yggdrasil Creations. Since 2021, I’ve worked at CES Limited as a graphic designer, editing images in Photoshop and building architectural interiors in Blender.</p>
+   <p>In my own games, I get to combine that design work with programming. In VoidRunner, that means thinking about how a ship feels to fly and how clearly it stands out against a busy sky.</p>
+  </div>
+  <dl>
+   <div><dt>Game development</dt><dd>Unity, Android</dd></div>
+   <div><dt>3D design</dt><dd>Blender, interior visualization</dd></div>
+   <div><dt>Graphic design</dt><dd>Adobe Photoshop</dd></div>
+   <div><dt>Web design</dt><dd>HTML, CSS, WordPress</dd></div>
+  </dl>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap">
+  <svg class="emblem" aria-hidden="true"><use href="#tree"/></svg>
+  <h2>Get in touch</h2>
+  <p>Have a project in mind or a question about VoidRunner?</p>
+  <div class="email"><a href="mailto:phantomhive927@gmail.com">phantomhive927@gmail.com</a><button aria-label="Copy email address" title="Copy email address" id="copyEmail"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button></div>
+  <div role="status" id="notice"></div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Yggdrasil Creations</span><a href="https://sites.google.com/view/voidrunner-privacy-policy/home">Game privacy policy</a><a href="#home">Back to top</a></footer>
+<dialog aria-label="VoidRunner Adventures gallery">
+ <div class="frame">
+  <button aria-label="Close gallery" class="close">×</button>
+  <img alt="">
+  <div class="controls"><button id="prev">Previous</button><span aria-live="polite"></span><button id="next">Next</button></div>
+ </div>
+</dialog>
+<script src="main.js"></script>
 </body>
 </html>
