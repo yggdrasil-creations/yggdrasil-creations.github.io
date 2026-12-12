@@ -1,0 +1,15 @@
+{
+  "title": "VoidRunner Adventures",
+  "platform": "Android",
+  "genre": "Arcade",
+  "description": "Pilot a starship through desert ruins, deep water, and outer space. Dodge alien patrols, upgrade your ship, and bring a drone along for backup.",
+  "notes": "I designed, built, and published this pixel art shooter as a solo project in Unity.",
+  "store": "https://play.google.com/store/apps/details?id=com.yggdrasil.voidrunneradventures",
+  "trailer": "https://www.youtube.com/watch?v=pEk7rA5Afls",
+  "screens": [
+    {"src":"media/screen4.webp", "alt":"A starship flies over desert ruins toward a group of alien machines."},
+    {"src":"media/screen3.webp", "alt":"A flying alien robot faces the player above the desert."},
+    {"src":"media/screen2.webp", "alt":"The upgrade shop with cards for cannons, shields and health."},
+    {"src":"media/screen1.webp", "alt":"VoidRunner Adventures title screen with the main menu."}
+  ]
+}

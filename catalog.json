@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{%- assign comma = false -%}
+{%- for item in site.static_files -%}
+  {%- assign folder = item.path | slice: 0, 10 -%}
+  {%- if folder == '/releases/' and item.extname == '.json' -%}
+    {%- if comma -%},{%- endif -%}
+    {{ item.name | jsonify }}
+    {%- assign comma = true -%}
+  {%- endif -%}
+{%- endfor -%}
+]

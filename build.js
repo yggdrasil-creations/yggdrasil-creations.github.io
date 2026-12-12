@@ -21,6 +21,22 @@
   function remember(key,value) {
     try { sessionStorage.setItem(key,value); } catch {}
   }
+  const motion = $('#motion');
+  const paused = () => document.documentElement.classList.contains('quiet');
+  function setMotion(off) {
+    document.documentElement.classList.toggle('quiet',off);
+    motion.setAttribute('aria-pressed', String(!off));
+    motion.title=off?'Turn page animations on':'Turn page animations off';
+    motion.querySelector('span').textContent=off?'Motion off':'Motion on';
+    if(off) cancel?.();
+    window.dispatchEvent(new Event('studio-motion'));
+  }
+  setMotion(reduce.matches || read('studioQuiet') === 'yes');
+  motion.hidden=false;
+  motion.onclick=()=>{
+    remember('studioQuiet',paused()?'no':'yes');
+    setMotion(!paused());
+  };
   function setTheme(i) {
     document.documentElement.dataset.palette = swatches[i].dataset.theme;
     swatches.forEach((el,n) => el.setAttribute('aria-pressed', i === n));
@@ -31,7 +47,7 @@
       theme=i;
       setTheme(i);
       remember('studioPalette',i);
-      if (!reduce.matches) b.animate([{transform:'scale(.7)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],240);
+      if (!paused()) b.animate([{transform:'scale(.7)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],240);
     };
   });
   palette.hidden = false;
@@ -180,34 +196,25 @@
     id=requestAnimationFrame(frame);
   }
   replay.hidden=false;
-  replay.onclick=()=>cancel ? cancel() : play();
+  replay.onclick=()=>{
+    if(cancel) return cancel();
+    window.dispatchEvent(new Event('studio-replay'));
+    play();
+  };
   document.addEventListener('keydown', e=>{if(e.key==='Escape'||e.key==='Tab')cancel?.()});
   home.addEventListener('pointerdown', e=>{if(!replay.contains(e.target))cancel?.()});
   addEventListener('scroll',()=>{if(scrollY>48) cancel?.()},{passive:true});
   let width=innerWidth;
   addEventListener('resize',()=>{if(width!==innerWidth)cancel?.();width=innerWidth;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel?.()});
-  reduce.addEventListener('change',()=>cancel?.());
-  if(!reduce.matches && !location.hash && !read('studioIntroV2') && scrollY<10){
-    remember('studioIntroV2','seen');
+  reduce.addEventListener('change',()=>setMotion(reduce.matches || read('studioQuiet')==='yes'));
+  if(!paused() && !location.hash && !read('studioIntroV3') && scrollY<10){
+    remember('studioIntroV3','seen');
     play();
   }
 
-  if(reduce.matches || !('IntersectionObserver' in window)) return;
-  // Reveal new work once as it comes into view, leaving deep links immediately readable.
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries) {
-      if(!entry.isIntersecting)continue;
-      observer.unobserve(entry.target);
-      if(reduce.matches)continue;
-      if(entry.target.matches('.constellation')) { drawTree();continue; }
-      if(entry.target.getBoundingClientRect().top<innerHeight*.4)continue;
-      entry.target.animate([
-        {opacity:.26,clipPath:'inset(0 84% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}
-      ],{duration:650,easing:'cubic-bezier(.19,.68,.32,1)'});
-    }
-  },{threshold:.09});
-  document.querySelectorAll('.gallery,.description,.news,.bio>div,dl>div,.constellation').forEach(el=>observer.observe(el));
+  let treePlaying=false;
+  window.addEventListener('studio-tree',()=>{ if(!paused() && !treePlaying) drawTree(); });
 
   // Rebuild the studio mark from a flock of miniature cursor shapes.
   function drawTree(){
@@ -221,6 +228,7 @@
       pixels.push({x:(x-18)*3,y:(y-17)*3,angle:Math.random()*Math.PI*2,delay:Math.random()*.48});
     }
     c.hidden=false;
+    treePlaying=true;
     const w=c.clientWidth,h=c.clientHeight;
     fit(c,w,h);
     $('.constellation .emblem').style.display='none';
@@ -241,9 +249,10 @@
         context.fill(arrow);
         context.restore();
       });
-      if(t<1 && !reduce.matches) requestAnimationFrame(tick);
+      if(t<1 && !paused()) requestAnimationFrame(tick);
       else {
         c.hidden=true;
+        treePlaying=false;
         $('.constellation .emblem').style.display='';
       }
     }

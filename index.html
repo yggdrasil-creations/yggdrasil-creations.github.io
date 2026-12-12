@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060d1b">
 <meta name="google-site-verification" content="wql9NH_4IYrkm-nBjyfBkhFayKkTbynTyGMUeFzh9lk">
-<meta name="studio-version" content="20261212-2">
+<meta name="studio-version" content="20261212-3">
 <link rel="canonical" href="https://yggdrasil-creations.github.io/">
 <meta property="og:title" content="Yggdrasil Creations | Indie Games by Sri Harsha">
 <meta property="og:description" content="Play VoidRunner Adventures and follow the next game from Yggdrasil Creations.">
@@ -14,7 +14,7 @@
 <title>Yggdrasil Creations | Chintada Sri Harsha</title>
 <meta name="description" content="Explore VoidRunner Adventures, a pixel art arcade game for Android by Chintada Sri Harsha, independent game developer, graphic designer and 3D artist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235bffdc' d='M7 1h6v2h4v3h2v5h-5V9h-2v6h3v2h2v2H3v-2h2v-2h3V9H6v2H1V6h2V3h4Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261212-2">
+<link rel="stylesheet" href="style.css?v=20261212-3">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,11 +30,12 @@
  <symbol id="controller" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.4 6.4c.7 3.2-2.8 4.6-4.6 2.5L15.3 16H8.7l-2.5 2.9c-1.8 2.1-5.3.7-4.6-2.5L3 10q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1.2v.2m2.5-3v.2"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></symbol>
 </svg>
-<a href="#work" class="skip">Skip to game</a>
+<a href="#work" class="skip">Skip to games</a>
 <main>
 <section id="home" aria-labelledby="title">
  <div class="landscape" aria-hidden="true"></div>
  <canvas id="drawing" hidden aria-hidden="true"></canvas>
+ <div class="shooting" aria-hidden="true"></div>
  <div class="lights" aria-hidden="true"></div>
  <header class="wrap">
   <a class="brand" href="#home"><svg aria-hidden="true"><use href="#tree"/></svg>Yggdrasil Creations</a>
@@ -51,7 +52,7 @@
   <div class="intro">
    <div class="kicker"><span class="pixels" aria-hidden="true"></span>Independent game studio</div>
    <h1 id="title"><strong>Yggdrasil</strong> <span>Creations</span></h1>
-   <p>I’m Sri Harsha. I build indie games in Unity, from the first sketch to the final playable world.</p>
+   <p>I’m Sri Harsha, a solo game developer, 3D artist, and graphic designer. I build indie games in Unity.</p>
    <div class="actions">
     <a class="button primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#controller"/></svg>Explore games</a>
     <a class="button" href="https://www.youtube.com/watch?v=pEk7rA5Afls" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
@@ -60,6 +61,10 @@
  </div>
  <div class="wrap bottom">
   <button id="replay" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 4v7h7"/></svg><span>Replay intro</span></button>
+  <button id="motion" hidden aria-label="Page animations" title="Turn page animations off" aria-pressed="true">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-11 11-7-7zM4 5l2 2M9 2l1 3M2 10l3 1"/><path class="slash" d="M2 2l20 20"/></svg>
+   <span>Motion on</span>
+  </button>
   <div class="palette" role="group" aria-label="Choose a color theme" hidden>
    <button title="Aurora" aria-label="Aurora green" aria-pressed="true" data-theme="aurora"></button>
    <button title="Nebula" aria-label="Nebula purple" aria-pressed="false" data-theme="nebula"></button>
@@ -70,7 +75,7 @@
 </section>
 <section class="wrap block" id="work" aria-labelledby="featured">
  <h2 id="featured"><svg aria-hidden="true"><use href="#spark"/></svg>Games</h2>
- <article class="game">
+ <article class="game" data-game="voidrunner-adventures" id="voidrunner-adventures">
   <div class="gallery">
    <button class="cover" aria-label="Enlarge screenshot" aria-haspopup="dialog">
     <img src="media/screen4.webp" width="1600" height="720" alt="A starship flies over desert ruins toward a group of alien machines.">
@@ -99,6 +104,7 @@
 </section>
 <section id="upcoming" class="wrap" aria-labelledby="upcoming-title">
  <div class="gate" aria-hidden="true"></div>
+ <div class="stardust" aria-hidden="true"></div>
  <div class="news">
   <div class="kicker"><span class="pixels" aria-hidden="true"></span>Upcoming games</div>
   <h2 id="upcoming-title">What’s next?</h2>
@@ -108,18 +114,39 @@
 </section>
 <section class="wrap block" id="about" aria-labelledby="about-title">
  <h2 id="about-title"><svg aria-hidden="true"><use href="#spark"/></svg>About me</h2>
- <div class="bio">
-  <div>
+ <div class="profile">
+  <figure class="studio">
+   <img loading="lazy" width="1180" height="944" src="media/studio.webp" alt="Pixel illustration of a design desk with an arcade spaceship, a 3D room model and a notebook of sketches.">
+   <div class="stardust" aria-hidden="true"></div>
+  </figure>
+  <div class="story">
+   <div class="kicker"><span class="pixels" aria-hidden="true"></span>Behind the studio</div>
    <h3>Chintada Sri Harsha</h3>
-   <p>I’m the developer behind Yggdrasil Creations. Since 2021, I’ve worked at CES Limited as a graphic designer, editing images in Photoshop and building architectural interiors in Blender.</p>
-   <p>In my own games, I get to combine that design work with programming. In VoidRunner, that means thinking about how a ship feels to fly and how clearly it stands out against a busy sky.</p>
+   <p>I’m the person behind Yggdrasil Creations. I have a diploma in mechanical engineering, and I’ve worked as a graphic designer at CES Limited since 2021.</p>
+   <p>My day-to-day work ranges from editing images in Photoshop to building interiors in Blender. I model the room, texture its surfaces, and set up the lighting to show how the space will feel.</p>
+   <p>For <a href="#voidrunner-adventures">VoidRunner Adventures</a>, I had to make a tiny ship easy to spot against a bright desert sky, even as enemies filled the screen. Building the game solo meant working on everything from the pixel art and touch controls to publishing it on Google Play.</p>
   </div>
-  <dl>
-   <div><dt>Game development</dt><dd>Unity, Android</dd></div>
-   <div><dt>3D design</dt><dd>Blender, interior visualization</dd></div>
-   <div><dt>Graphic design</dt><dd>Adobe Photoshop</dd></div>
-   <div><dt>Web design</dt><dd>HTML, CSS, WordPress</dd></div>
-  </dl>
+ </div>
+ <div class="craft">
+  <h3>My toolkit</h3>
+  <div class="skills">
+   <article>
+    <svg class="icon" aria-hidden="true"><use href="#controller"/></svg>
+    <h4>Game development</h4><p>Unity</p><small>Arcade gameplay, touch controls and Android releases.</small>
+   </article>
+   <article>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11"/><path d="M7 4l10 5.25"/></svg>
+    <h4>3D art</h4><p>Blender</p><small>Modeling, UV mapping, materials, lighting, rendering and animation.</small>
+   </article>
+   <article>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 3-10 9-8 6 6-8 9-10 3Zm10-16 6 6M4 20l6-6"/><circle cx="11" cy="13" r="1.6"/></svg>
+    <h4>Graphic design</h4><p>Photoshop</p><small>Digital graphics, image editing and compositing.</small>
+   </article>
+   <article>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5m-4-14-4 18"/></svg>
+    <h4>Web design</h4><p>HTML, CSS, WordPress</p><small>Page layouts, front-end styling and WordPress sites.</small>
+   </article>
+  </div>
  </div>
 </section>
 <section id="contact">
@@ -132,7 +159,7 @@
  </div>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Yggdrasil Creations</span><a href="https://play.google.com/store/apps/developer?id=Yggdrasil+Creations" target="_blank" rel="noopener">Google Play</a><a href="https://sites.google.com/view/voidrunner-privacy-policy/home">Game privacy policy</a><a href="#home">Back to top</a></footer>
+<footer class="wrap"><span>© 2026 Yggdrasil Creations</span><a href="https://play.google.com/store/apps/developer?id=Yggdrasil+Creations" target="_blank" rel="noopener">Google Play</a><a href="https://sites.google.com/view/voidrunner-privacy-policy/home">VoidRunner privacy policy</a><a href="#home">Back to top</a></footer>
 <dialog aria-label="VoidRunner Adventures gallery">
  <div class="frame">
   <button aria-label="Close gallery" class="close">×</button>
@@ -140,7 +167,10 @@
   <div class="controls"><button id="prev">Previous</button><span aria-live="polite"></span><button id="next">Next</button></div>
  </div>
 </dialog>
-<script src="main.js?v=20261212-2"></script>
-<script src="build.js?v=20261212-2"></script>
+<div id="progress" aria-hidden="true"><i></i></div>
+<script src="main.js?v=20261212-3"></script>
+<script src="build.js?v=20261212-3"></script>
+<script src="scroll.js?v=20261212-3"></script>
+<script src="catalog.js?v=20261212-3"></script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Add a game | Yggdrasil Creations</title>
+<link rel="stylesheet" href="style.css?v=20261212-3">
+<style>
+body{background:radial-gradient(ellipse at top right,#0e2839,transparent 56%),var(--ink);min-height:100vh}
+main{width:min(90%,70rem);margin:auto;padding:2.6rem 0 4rem}
+main>a{color:var(--aqua);font-weight:700;font-family:var(--heading);font-size:1.2rem}
+h1{margin:2.1rem 0 1rem;font-size:clamp(2.6rem,5vw,4.5rem)}
+main>p{max-width:65ch}
+.columns{display:grid;grid-template-columns:1.05fr 1fr;gap:4%;margin-top:2.3rem;align-items:start}
+form,#captions{display:grid;gap:1.1rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:flex;flex-direction:column;font-weight:700;gap:.4rem;min-width:0}
+small,aside p{color:var(--fog);font-weight:500;font-size:.93rem}
+input,textarea{font:inherit;min-width:0;width:100%;display:block;padding:.64rem .88rem;background:#081323;border:1px solid #32445d;border-radius:.54rem}
+input::file-selector-button{border:none;border-radius:.36rem;padding:.65rem;font-weight:700;color:var(--aqua);background:#163449;margin-right:.8rem}
+textarea{resize:vertical;min-height:6rem}
+form,.sheet,aside{min-width:0}
+aside{position:sticky;top:1.6rem}
+.sheet{border:1px solid #243c54;border-radius:1rem;background:#091528;padding:1.45rem;overflow-wrap:anywhere}
+.sheet h2{font-size:1.95rem;margin:1rem 0;display:block}
+.preview{margin:.85rem 0 1.25rem;min-height:9rem;display:grid;place-items:center;background:#030b16;border-radius:.65rem;overflow:hidden;color:var(--fog)}
+.preview img{width:100%;max-height:30vh;object-fit:contain;display:block}
+.previews{display:flex;gap:.4rem;margin:-.5rem 0 1.3rem;flex-wrap:wrap}
+.previews img{display:block;width:3.5rem;height:2.7rem;object-fit:cover;border-radius:.32rem}
+.previews button[aria-pressed=true]{outline:2px solid var(--aqua);outline-offset:1px}
+.sheet .button:not([hidden]){display:inline-flex;margin-top:1rem;padding:.58rem .94rem;font-size:.94rem;min-height:2.7rem}
+#coverChoice{font-size:.95rem;font-weight:700;color:var(--aqua);text-decoration:underline;text-underline-offset:.2em;margin:0 0 1.2rem}
+#coverChoice:disabled{color:var(--fog);opacity:1;text-decoration:none;cursor:default}
+.ready{margin-top:1.5rem}
+.ready h3{font-size:1.35rem;margin-bottom:.8rem}
+.ready a{color:var(--aqua);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.ready ol{padding-left:1.3rem;color:var(--fog);font-size:.95rem}
+li+li{margin-top:.45rem}
+#status{min-height:1.65rem;font-size:.95rem;overflow-wrap:anywhere;color:var(--aqua)}
+#status.error{color:#ffb498}
+button:disabled{opacity:.55;cursor:wait}
+@media(max-width:790px){.columns{grid-template-columns:1fr;gap:2rem}aside{position:static}.sheet{padding:1.1rem}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<a href="./">Yggdrasil Creations</a>
+<h1>Add a game</h1>
+<p>Prepare a release for the Games section. Everything you enter stays in this browser until you upload the file to GitHub. Only people with repository write access can publish it.</p>
+<div class="columns">
+<form autocomplete="off">
+ <label>Game title<input name="title" required maxlength="90"></label>
+ <div class="fields">
+  <label>Platform<input name="platform" value="Android" required maxlength="32"></label>
+  <label>Genre<input name="genre" placeholder="Arcade" required maxlength="32"></label>
+ </div>
+ <label>Release date<input name="released" type="date" required></label>
+ <label>Game description<textarea name="description" rows="3" maxlength="600" required placeholder="What does the player do?"></textarea></label>
+ <label>Store or download link<input name="store" type="url" placeholder="https://play.google.com/store/apps/details?id=…" required></label>
+ <label>Trailer link (optional)<input name="trailer" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+ <label>Screenshots<input name="images" type="file" required accept="image/png,image/jpeg,image/webp" multiple>
+ <small>Select 1–6 PNG, JPG or WebP files. Choose the cover in the preview. Images resize automatically.</small></label>
+ <div id="captions"></div>
+ <button type="submit" class="button primary" disabled>Download game file</button>
+ <div id="status" role="status" aria-live="polite"></div>
+</form>
+<aside>
+ <section class="sheet">
+  <div class="kicker">Release preview</div>
+  <div class="preview">Your cover will appear here</div>
+  <div class="previews"></div>
+  <button type="button" id="coverChoice" hidden>Use as cover</button>
+  <div id="category" class="kicker"></div>
+  <h2 id="titlePreview">Game title</h2>
+  <p id="copy">Your description will appear here.</p>
+  <a class="button primary" id="openStore" target="_blank" rel="noopener noreferrer" hidden>Open store</a>
+  <a class="button" id="openTrailer" target="_blank" rel="noopener noreferrer" hidden>Trailer</a>
+ </section>
+ <section class="ready">
+ <h3>Publish on GitHub</h3>
+ <ol>
+  <li>Download the game file. Keep its original name.</li>
+  <li>Open <a target="_blank" rel="noopener" href="https://github.com/yggdrasil-creations/yggdrasil-creations.github.io/upload/main/releases">Upload files in releases</a> and drop the JSON file there.</li>
+  <li>Choose <strong>Commit changes</strong> on <strong>main</strong>. After <a href="https://github.com/yggdrasil-creations/yggdrasil-creations.github.io/actions" target="_blank" rel="noopener">GitHub Pages</a> finishes, check <a href="./#work" target="_blank" rel="noopener">Games</a>.</li>
+ </ol>
+ <p>Use a unique filename for each release. Uploading the same filename again updates that entry. Every committed file is public.</p>
+ </section>
+</aside>
+</div>
+</main>
+<script src="add-game.js?v=20261212-3"></script>
+</body>
+</html>

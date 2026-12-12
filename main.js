@@ -28,9 +28,11 @@ updateNavigation();
 // Gallery shares the same screenshot selection in the page and the full-size view.
 const viewer = select('dialog');
 let activeGallery;
-document.querySelectorAll('.game').forEach(game => {
+function connectGallery(game) {
   const thumbs = Array.from(game.querySelectorAll('.thumbs button'));
   const cover = game.querySelector('.cover');
+  if (game.dataset.connected || !cover) return;
+  game.dataset.connected = '1';
   if (!cover || !thumbs.length) return;
   let position = 0;
   function show(index) {
@@ -50,7 +52,8 @@ document.querySelectorAll('.game').forEach(game => {
     show(position);
     viewer.showModal();
   };
-});
+}
+document.querySelectorAll('.game').forEach(connectGallery);
 select('.close').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
 select('#next').onclick = () => activeGallery(1);
@@ -84,8 +87,8 @@ select('#copyEmail').onclick = async () => {
 };
 
 // Fireflies are decorative. Disable them for reduced-motion users.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  for (let i=0;i<42;i++) {
+for(const container of document.querySelectorAll('.lights,.stardust')) {
+  for (let i=0;i<(container.matches('.lights')?42:23);i++) {
     const light = document.createElement('i');
     const size = 1 + Math.floor(Math.random()*3);
     Object.assign(light.style, {
@@ -93,7 +96,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       width: size+'px', height:size+'px', animationDelay: -Math.random()*10+'s',
       animationDuration: (4+Math.random()*6)+'s'
     });
-    select('.lights').append(light);
+    container.append(light);
   }
 }
 
@@ -142,7 +145,7 @@ if (Context) {
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
   window.addEventListener('pagehide',stopMusic);
-  document.querySelectorAll('a[target="_blank"]').forEach(link => link.addEventListener('click',stopMusic));
+  document.addEventListener('click',e=>{ if(e.target.closest('a[target="_blank"]')) stopMusic(); });
 }
 
 // A cached page can outlive a Pages deployment in an in-app browser.

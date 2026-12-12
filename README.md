@@ -1,21 +1,22 @@
 # Yggdrasil Creations
 
-[Visit the studio](https://yggdrasil-creations.github.io/)
+[Visit the portfolio](https://yggdrasil-creations.github.io/) · [Prepare a game](https://yggdrasil-creations.github.io/add-game.html) · [View releases](releases/)
 
-This GitHub Pages website uses static HTML, CSS and JavaScript. No build is required.
+## Publish a game without editing code
 
-## Add a game
+1. Open [Add a game](https://yggdrasil-creations.github.io/add-game.html). Enter the title, platform, genre, release date, a short description and the store link. A trailer is optional.
+2. Select 1–6 screenshots together. PNG, JPG and WebP work. Check the cover and links in the preview, then choose **Download game file**. The browser puts the images and details into one JSON file.
+3. Sign in to GitHub with write access. [Upload the file to releases](https://github.com/yggdrasil-creations/yggdrasil-creations.github.io/upload/main/releases) and choose **Commit changes** on `main`.
+4. Wait for [GitHub Pages](https://github.com/yggdrasil-creations/yggdrasil-creations.github.io/actions) to finish. Refresh [Games](https://yggdrasil-creations.github.io/#work) to check the new gallery and links.
 
-1. Save the public screenshots as WebP files in `media/` using a distinct filename for each image. The current gallery uses a 20:9 aspect ratio.
-2. In `index.html`, copy the complete `<article class="game">` element inside the Games section. Replace its title, description, release status, cover, thumbnails, alternative text, labels, store link and trailer link. Delete any unavailable links. Each gallery works independently.
-3. Update the Upcoming section when you have a public announcement ready. Change the main trailer button if the featured game changes.
-4. Follow the publishing steps below. Only include material intended for public release.
+Every file committed to this repository is public. Keep drafts on your device until launch.
 
-## Publish an update
+Use a unique filename for each game. To update an entry, upload a new file with the same name. Remove any extra suffix like ` (1)` from the download. Filenames should start with a letter or number and use only letters, numbers and hyphens before `.json`.
 
-1. Pick a new version in the format YYYYMMDD-N, increasing N for multiple updates on the same day.
-2. Replace the version in `release.txt` and every matching occurrence in `index.html` including the stylesheet and script links. Use new filenames for replaced images.
-3. Preview locally with `python3 -m http.server 8000` and open [the local site](http://localhost:8000/). Check the mobile menu, screenshot gallery and outgoing links.
-4. Commit the changes to the main branch together. Keep `app-ads.txt`, the Google verification file and the verification meta tag intact. After GitHub Pages finishes deploying, check the site from the Play listing.
+## How it works
 
-The intro runs once per browser tab session and can be replayed manually. Visitors with reduced motion enabled can start it on demand. The site checks the lightweight release marker on entry and when returning to the tab. An already cached page from before this feature was added needs a refresh once.
+GitHub Pages uses Jekyll to build `catalog.json` from the JSON files in `releases/`. Dated games appear newest first. The hero links to the latest available trailer. VoidRunner Adventures is also in the HTML as a fallback for offline previews and browsers without JavaScript. Keep that fallback in sync when editing VoidRunner.
+
+Adding a game needs no version change. For changes to the site itself, update the version in `release.txt`, `index.html` and `add-game.html` together. Use YYYYMMDD-N and increase N for each update that day. Use fresh filenames for replaced artwork. Keep the Play ad declaration, Google verification file and verification meta tag intact.
+
+The intro plays once per tab. **Replay intro** runs it again. The motion control disables the effects for the tab, and the page respects the device's reduced motion setting by default.
